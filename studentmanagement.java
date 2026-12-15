@@ -43,37 +43,57 @@ public class studentmanagement{
                         System.out.println("insert data");
                         System.out.println("enter data to insert into table");
 
-                        System.out.println("enter id to insert into table");
-                        int insertid = sc.nextInt();
+                        
 
-                        System.out.println("enter name to insert into table");
-                        String insertname = sc.next();
+                        System.out.print("Enter Student ID: ");
+                        int id = sc.nextInt();
 
-                        System.out.println("enter age to insert into table");
-                        int insertage = sc.nextInt();
+                        // Check whether ID already exists
+                        String checkSql = "SELECT id FROM students WHERE id = ?";
+                        PreparedStatement checkStmt = con.prepareStatement(checkSql);
 
-                        System.out.println("enter branch to insert into table");
-                        String insertbranch = sc.next();
+                        checkStmt.setInt(1, id);
 
-                        System.out.println("enter marks to insert into table");
-                        int insertmarks = sc.nextInt();
+                        ResultSet insertrs = checkStmt.executeQuery();
 
-                        String insertsql = "insert into students values(?,?,?,?,?);";
-                        PreparedStatement insertpstmt = con.prepareStatement(insertsql);
-                        insertpstmt.setInt(1, insertid);
-                        insertpstmt.setString(2, insertname);
-                        insertpstmt.setInt(3, insertage);
-                        insertpstmt.setString(4, insertbranch);
-                        insertpstmt.setInt(5, insertmarks);
-                        int rows = insertpstmt.executeUpdate();
-                        if(rows > 0){
-                            System.out.println(rows+" inserted successfully");
+                        if (insertrs.next()) {
+                            System.out.println("Student ID already exists!");
                         }
-                        else{
-                            System.out.println("data not inserted");
+                        else {
+                            System.out.print("Enter Name: ");
+                            String name = sc.next();
+
+                            System.out.print("Enter Age: ");
+                            int age = sc.nextInt();
+
+                            System.out.print("Enter Branch: ");
+                            String branch = sc.next();
+
+                            System.out.print("Enter Marks: ");
+                            int marks = sc.nextInt();
+
+                            String sql = "INSERT INTO students VALUES (?, ?, ?, ?, ?)";
+
+                            PreparedStatement pstmt = con.prepareStatement(sql);
+
+                            pstmt.setInt(1, id);
+                            pstmt.setString(2, name);
+                            pstmt.setInt(3, age);
+                            pstmt.setString(4, branch);
+                            pstmt.setInt(5, marks);
+
+                            pstmt.executeUpdate();
+
+                            System.out.println("Student inserted successfully!");
+
+                            pstmt.close();
                         }
+
+                        insertrs.close();
+                        checkStmt.close();
 
                         break;
+
                     
                      case 3:
                         System.out.println("update data");
