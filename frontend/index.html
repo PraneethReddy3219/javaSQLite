@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Student MS</h2>
+        <ul>
+            <li>Dashboard</li>
+            <li>Add Student</li>
+            <li>View Student</li>
+            <li>Search Student</li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Student Management System</h1>
+        <p>welcome to Student Management System</p>
+        <div class="cards">
+            <div class="card" id="totalStudentsCard">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+            <div class="card" id="totalDepartmentsCard">
+                <h3>Departments</h3>
+                <p id="totalDepartments">2</p>
+            </div>
+            <div class="card" id="systemStatusCard">
+                <h3>System Status</h3>
+                <p id="systemStatus">Active</p>
+            </div>
+        </div>
+
+        <div class="add-student">
+            <h2>Add New Student</h2>
+            <form id="addStudentForm">
+                <div>
+                    <label for="studentId">Enter Student Id</label>
+                    <input type="number" id="studentId" name="studentId" required placeholder="enter student id">
+                </div>
+                <div>
+                    <label for="studentName">Enter Student Name</label>
+                    <input type="text" id="studentName" name="studentName" required placeholder="enter student name">
+                </div>
+                <div>
+                    <label for="studentAge">Enter Student Age</label>
+                    <input type="number" id="studentAge" name="studentAge" required placeholder="enter student age">
+                </div>
+                <div>
+                    <label for="studentBranch">Enter Student Branch</label>
+                    <input type="text" id="studentBranch" name="studentBranch" required
+                        placeholder="enter student branch">
+                </div>
+                <div>
+                    <label for="studentMarks">Enter Student Marks</label>
+                    <input type="number" id="studentMarks" name="studentMarks" required
+                        placeholder="enter student marks">
+                </div>
+                <button type="submit">submit</button>
+            </form>
+        </div>
+
+        <div class="view-students">
+            <h2>Student Records</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>NAME</th>
+                        <th>AGE</th>
+                        <th>BRANCH</th>
+                        <th>MARKS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <tr>
+                        <td>1</td>
+                        <td>Praneeth</td>
+                        <td>19</td>
+                        <td>CSE</td>
+                        <td>100</td>
+                        <td><button type="button" class="delete-btn">Delete</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>ajay</td>
+                        <td>18</td>
+                        <td>CSE</td>
+                        <td>120</td>
+                        <td><button type="button" class="delete-btn">Delete</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="search-student">
+            <h2>Search Student</h2>
+            <form id="searchStudentForm">
+                <label for="searchstudentId">Enter Student Id</label>
+                <input type="number" id="searchStudentId" name="searchstudentId" required
+                    placeholder="enter student id">
+                <button type="submit">search</button>
+            </form>
+            <p id="searchResult">search result</p>
+        </div>
+
+        <div class="update-student" id="updateStudentSection" hidden>
+            <h2>Update Student Details</h2>
+            <form id="updateStudentForm">
+                <div>
+                    <label for="updateStudentId">student Id</label>
+                    <input type="number" name="updateStudentId" id="updateStudentId" readonly>
+                </div>
+                <div>
+                    <label for="updateStudentName">student Name</label>
+                    <input type="text" name="updateStudentName" id="updateStudentName">
+                </div>
+                <div>
+                    <label for="updateStudentAge">student Age</label>
+                    <input type="number" name="updateStudentAge" id="updateStudentAge">
+                </div>
+                <div>
+                    <label for="updateStudentBranch">student Branch</label>
+                    <input type="text" name="updateStudentBranch" id="updateStudentBranch">
+                </div>
+                <div>
+                    <label for="updateStudentMarks">student Marks</label>
+                    <input type="number" name="updateStudentMarks" id="updateStudentMarks">
+                </div>
+                <button type="submit"> Update Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
